@@ -1,89 +1,515 @@
 {
-  "sumber": "Menu resmi JChicken, daftar harga luar Pulau Jawa",
-  "utuh": [
-    { "nama": "Original", "harga": 109091, "setengah": 55455 },
-    { "nama": "Sambal Bali", "harga": 121819, "setengah": 61819, "favorit": true },
-    { "nama": "Korean Duo Flavor", "harga": 120000 },
-    { "nama": "Cheese Powder", "harga": 118182 }
-  ],
-  "turbo": {
-    "paket": [
-      { "kode": "A", "isi": "1 paha bawah / sayap + nasi" },
-      { "kode": "B", "isi": "1 paha atas / dada + nasi" },
-      { "kode": "C", "isi": "1 paha atas / dada, 1 paha bawah / sayap + nasi" }
-    ],
-    "rasa": [
-      { "nama": "Original", "A": 15455, "B": 23637, "C": 33637, "kecil": 11819, "besar": 20001 },
-      { "nama": "Sambal Bali", "A": 21819, "B": 30000, "C": 44546, "kecil": 18182, "besar": 26364, "favorit": true },
-      { "nama": "Cheese Powder", "A": 20001, "B": 28182, "C": 40910, "kecil": 16364, "besar": 24546 },
-      { "nama": "Sweet & Spicy", "A": 20910, "B": 29091, "C": 42728, "kecil": 17273, "besar": 25455 }
-    ]
+ "sumber": "Menu MyJCK outlet Bali (JChicken Dalung), bawa pulang, dicek 23 Desember 2026. Harga sebelum pajak.",
+ "utuh": [
+  {
+   "nama": "Original",
+   "foto": "utuh-original",
+   "harga": 125455,
+   "setengah": 62728
   },
-  "keluarga": [
-    { "id": "king", "nama": "The New King", "orang": 3, "harga": 130910, "favorit": true, "isi": ["1 ayam utuh King Crispy", "3 nasi", "3 teh manis", "2 sambal Bali", "1 cheese powder"] },
-    { "id": "duo", "nama": "Joyful Duo", "orang": 2, "harga": 57273, "isi": ["1 paha atas / dada", "2 paha bawah / sayap", "2 nasi", "2 teh manis"] },
-    { "id": "combo", "nama": "Joyful Combo", "orang": 3, "harga": 92728, "isi": ["3 paha atas / dada", "2 paha bawah / sayap", "3 nasi", "3 teh manis"] },
-    { "id": "great", "nama": "Joyful Great Deals", "orang": 4, "harga": 133637, "isi": ["4 paha atas / dada", "3 paha bawah / sayap", "4 nasi", "4 teh manis", "2 sambal Bali"] },
-    { "id": "max", "nama": "Joyful Max Deals", "orang": 5, "harga": 157273, "isi": ["5 paha atas / dada", "4 paha bawah / sayap", "5 nasi", "5 teh manis", "2 sambal Bali"] }
+  {
+   "nama": "Fresh Sambal",
+   "foto": "utuh-sambal",
+   "harga": 138182,
+   "setengah": 69091,
+   "favorit": true
+  },
+  {
+   "nama": "Korean Duo Flavors",
+   "foto": "utuh-korean",
+   "harga": 136364
+  },
+  {
+   "nama": "Sambal Terasi",
+   "foto": "utuh-terasi",
+   "harga": 138182,
+   "member": 104546
+  }
+ ],
+ "turbo": {
+  "paket": [
+   {
+    "kode": "A",
+    "isi": "1 paha bawah / sayap + nasi"
+   },
+   {
+    "kode": "B",
+    "isi": "1 paha atas / dada + nasi"
+   },
+   {
+    "kode": "C",
+    "isi": "1 paha atas / dada, 1 paha bawah / sayap + nasi"
+   }
   ],
-  "kategori": [
-    { "id": "burger-steak", "nama": "Burger & steak", "item": [
-      { "nama": "Japanese Chicken Burger", "harga": 34546 },
-      { "nama": "Japanese Rasher Burger", "harga": 33637 },
-      { "nama": "Sizzling Fried Chicken Steak", "harga": 30000, "favorit": true },
-      { "nama": "Sizzling Crispy Chicken Steak", "harga": 31819 },
-      { "nama": "Sizzling Roasted Half Chicken", "harga": 55455 }
-    ] },
-    { "id": "pasta-pizza", "nama": "Pasta & pizza", "item": [
-      { "nama": "Milan-Style Tomato Meat Sauce Spaghetti", "harga": 27273 },
-      { "nama": "Creamy Chicken Rasher Spaghetti", "harga": 36364 },
-      { "nama": "Banana Cheese Pizza", "harga": 50910, "favorit": true },
-      { "nama": "Spicy Chicken Pizza", "harga": 56364 },
-      { "nama": "Beef Sausage Pizza", "harga": 60910 }
-    ] },
-    { "id": "anak", "nama": "Menu anak", "item": [
-      { "nama": "Kids Package 1", "ket": "Paha bawah / sayap, nasi, susu cokelat mini", "harga": 20910 },
-      { "nama": "Kids Package 2", "ket": "Paha bawah / sayap, egg tart mini, susu cokelat mini", "harga": 22728 },
-      { "nama": "Kids Package 3", "ket": "Paha bawah / sayap, kentang setengah porsi, es krim", "harga": 20910 }
-    ] },
-    { "id": "camilan", "nama": "Camilan", "item": [
-      { "nama": "Cireng", "harga": 10910 },
-      { "nama": "Chicken Skin", "harga": 10910 },
-      { "nama": "Chicken Popcorn", "harga": 17273 },
-      { "nama": "American Fries", "harga": 18182 },
-      { "nama": "American Fries with Cheese Powder", "harga": 20000, "favorit": true }
-    ] },
-    { "id": "roti", "nama": "Roti & egg tart", "item": [
-      { "nama": "Pandan Toast", "harga": 18182, "favorit": true },
-      { "nama": "Hong Kong Melted Milk Toast", "harga": 38182 },
-      { "nama": "Roasted Cheese Toast", "harga": 11819 },
-      { "nama": "Caramel Egg Tart", "harga": 18182 },
-      { "nama": "Caramel Egg Tart Mini", "harga": 9000, "favorit": true }
-    ] },
-    { "id": "tambahan", "nama": "Pelengkap", "item": [
-      { "nama": "Nasi", "harga": 6364 },
-      { "nama": "Scrambled Egg", "harga": 6364 },
-      { "nama": "Sambal Bali", "ket": "30 g", "harga": 7273 },
-      { "nama": "Cheese Powder", "ket": "10 g", "harga": 4546 }
-    ] },
-    { "id": "minuman", "nama": "Minuman & kopi", "item": [
-      { "nama": "Hongkong Ice Lemon Tea Big", "ket": "800 cc", "harga": 18182, "favorit": true },
-      { "nama": "Sakura Bloom", "harga": 18182, "favorit": true },
-      { "nama": "Lemon Coke", "harga": 16364 },
-      { "nama": "Es Teh Manis", "harga": 9091 },
-      { "nama": "Es Teh Tawar", "harga": 7273 },
-      { "nama": "Mineral Water", "harga": 6364 },
-      { "nama": "Americano Orange", "harga": 18182, "favorit": true },
-      { "nama": "Americano", "harga": 9091 },
-      { "nama": "Caramel Latte", "harga": 15455 },
-      { "nama": "Ice Cream Latte", "harga": 13637 }
-    ] },
-    { "id": "es-krim", "nama": "Es krim", "item": [
-      { "nama": "Ice Cream Cone", "harga": 6364, "favorit": true },
-      { "nama": "Matcha Ice Cream", "harga": 7273 },
-      { "nama": "Double Flavor Ice Cream", "harga": 7273 },
-      { "nama": "Strawberry Sundae", "harga": 13637 },
-      { "nama": "Chocolate Sundae", "harga": 13637 }
-    ] }
+  "rasa": [
+   {
+    "nama": "Original",
+    "foto": "turbo-original",
+    "A": 17273,
+    "B": 24546,
+    "C": 35455,
+    "kecil": 14546,
+    "besar": 20910
+   },
+   {
+    "nama": "Fresh Sambal",
+    "foto": "turbo-sambal",
+    "A": 25455,
+    "B": 31819,
+    "C": 47273,
+    "kecil": 21819,
+    "besar": 28182,
+    "favorit": true
+   },
+   {
+    "nama": "Sweet & Spicy",
+    "foto": "turbo-sweet",
+    "A": 24546,
+    "B": 30910,
+    "C": 46364,
+    "kecil": 20910,
+    "besar": 27273
+   },
+   {
+    "nama": "Korean Yangnyeom",
+    "foto": "turbo-korean",
+    "A": 24546,
+    "B": 30910,
+    "C": 46364,
+    "kecil": 20910,
+    "besar": 27273
+   }
   ]
+ },
+ "keluarga": [
+  {
+   "id": "king",
+   "nama": "New King Package",
+   "foto": "king",
+   "orang": 3,
+   "harga": 187273,
+   "member": 144546,
+   "favorit": true,
+   "isi": [
+    "1 ayam utuh King Original",
+    "3 nasi",
+    "3 teh manis",
+    "2 sambal pilihan",
+    "1 cheese powder"
+   ]
+  },
+  {
+   "id": "duo",
+   "nama": "Joyful Hemat Duo",
+   "foto": "duo",
+   "orang": 2,
+   "harga": 82273,
+   "member": 61819,
+   "isi": [
+    "1 paha atas / dada",
+    "2 paha bawah / sayap",
+    "2 nasi",
+    "2 teh manis"
+   ]
+  },
+  {
+   "id": "triple",
+   "nama": "Joyful Triple Combo",
+   "foto": "triple",
+   "orang": 3,
+   "harga": 140455,
+   "member": 100910,
+   "isi": [
+    "3 paha atas / dada",
+    "2 paha bawah / sayap",
+    "3 nasi",
+    "3 teh manis"
+   ]
+  },
+  {
+   "id": "berempat",
+   "nama": "Joyful Berempat",
+   "foto": "berempat",
+   "orang": 4,
+   "harga": 191819,
+   "member": 136364,
+   "isi": [
+    "4 paha atas / dada",
+    "3 paha bawah / sayap",
+    "4 nasi",
+    "4 teh manis"
+   ]
+  },
+  {
+   "id": "max",
+   "nama": "Joyful Max Deals",
+   "foto": "max",
+   "orang": 5,
+   "harga": 243182,
+   "member": 170000,
+   "isi": [
+    "5 paha atas / dada",
+    "4 paha bawah / sayap",
+    "5 nasi",
+    "5 teh manis"
+   ]
+  }
+ ],
+ "kategori": [
+  {
+   "id": "nusantara",
+   "nama": "Rasa Nusantara",
+   "foto": "geprek",
+   "item": [
+    {
+     "nama": "Ayam Geprek",
+     "harga": 31819
+    },
+    {
+     "nama": "Ayam Geprek Combo",
+     "harga": 42728
+    },
+    {
+     "nama": "Korean Yangnyeom Crispy Chicken",
+     "harga": 33637
+    },
+    {
+     "nama": "Crispy Chicken Nanyang Nasi Lemak",
+     "harga": 39546,
+     "member": 31819
+    },
+    {
+     "nama": "Sambal Fried Egg Nanyang Nasi Lemak",
+     "harga": 27273,
+     "member": 21819
+    },
+    {
+     "nama": "Signature Whole Leg Nanyang Nasi Lemak",
+     "harga": 52273,
+     "member": 41819
+    },
+    {
+     "nama": "Original Jumbo Juicy Whole Leg Combo",
+     "harga": 35455
+    },
+    {
+     "nama": "Sweet & Spicy Jumbo Juicy Whole Leg Combo",
+     "harga": 46364
+    },
+    {
+     "nama": "Fresh Sambal Jumbo Juicy Whole Leg Combo",
+     "harga": 47273
+    }
+   ]
+  },
+  {
+   "id": "burger",
+   "nama": "Burger",
+   "foto": "burger",
+   "item": [
+    {
+     "nama": "Classic Chicken Burger",
+     "harga": 20091
+    },
+    {
+     "nama": "Cheesy Egg Burger",
+     "harga": 20091
+    },
+    {
+     "nama": "Beef Pineapple Cheese Burger",
+     "harga": 41091
+    },
+    {
+     "nama": "Double Beef Cheese Burger",
+     "harga": 62091
+    },
+    {
+     "nama": "Classic Chicken Burger Combo",
+     "harga": 34364
+    },
+    {
+     "nama": "Cheesy Egg Burger Combo",
+     "harga": 34364
+    },
+    {
+     "nama": "Juicy Spicy Crispy Chicken Burger Combo",
+     "harga": 41091
+    },
+    {
+     "nama": "Just Made Beef Burger Combo",
+     "harga": 44910
+    },
+    {
+     "nama": "Beef Pineapple Cheese Burger Combo",
+     "harga": 52091
+    },
+    {
+     "nama": "Double Beef Cheese Burger Combo",
+     "harga": 72546
+    }
+   ]
+  },
+  {
+   "id": "pasta",
+   "nama": "Pasta & hotplate",
+   "foto": "pasta",
+   "item": [
+    {
+     "nama": "Milan-style Tomato Meat Sauce Spaghetti",
+     "harga": 28182
+    },
+    {
+     "nama": "Aglio e Olio",
+     "harga": 34546
+    },
+    {
+     "nama": "Creamy Chicken Rasher Spaghetti",
+     "harga": 39091
+    },
+    {
+     "nama": "Sizzling Fried Chicken Steak",
+     "harga": 32728,
+     "favorit": true
+    },
+    {
+     "nama": "Japanese Hamburg Hotplate",
+     "harga": 40910
+    }
+   ]
+  },
+  {
+   "id": "pizza",
+   "nama": "Pizza",
+   "foto": "pizza",
+   "item": [
+    {
+     "nama": "Banana Cheese Pizza",
+     "harga": 46364,
+     "favorit": true
+    },
+    {
+     "nama": "Spicy Chicken Pizza",
+     "harga": 59091
+    },
+    {
+     "nama": "Beef Sausage Pizza",
+     "harga": 63637
+    }
+   ]
+  },
+  {
+   "id": "anak",
+   "nama": "Menu anak",
+   "foto": "anak",
+   "item": [
+    {
+     "nama": "Kid's Meal 1",
+     "harga": 22728
+    },
+    {
+     "nama": "Kid's Meal 2",
+     "harga": 22728
+    }
+   ]
+  },
+  {
+   "id": "camilan",
+   "nama": "Camilan",
+   "foto": "popcorn",
+   "item": [
+    {
+     "nama": "Chicken Popcorn",
+     "harga": 18182
+    },
+    {
+     "nama": "Chicken Popcorn with Honey Mustard",
+     "harga": 21819
+    },
+    {
+     "nama": "Korean Yangnyeom Chicken Popcorn",
+     "harga": 22728
+    },
+    {
+     "nama": "French Fries",
+     "harga": 17273
+    },
+    {
+     "nama": "French Fries with Cheese Powder",
+     "harga": 19091,
+     "favorit": true
+    },
+    {
+     "nama": "French Fries with Honey Mustard",
+     "harga": 20910
+    },
+    {
+     "nama": "Cireng",
+     "harga": 11819
+    },
+    {
+     "nama": "Crispy Skin with Cheese Powder",
+     "harga": 11819
+    },
+    {
+     "nama": "Crispy Mushroom with Cheese Powder",
+     "harga": 13637
+    },
+    {
+     "nama": "Caramel Egg Tart",
+     "harga": 18182
+    },
+    {
+     "nama": "Caramel Egg Tart Mini",
+     "harga": 7273,
+     "favorit": true
+    }
+   ]
+  },
+  {
+   "id": "buns",
+   "nama": "Coffee Buns",
+   "foto": "buns",
+   "item": [
+    {
+     "nama": "Choco Crunchy Coffee Buns",
+     "harga": 13637
+    },
+    {
+     "nama": "Butter Coffee Buns",
+     "harga": 13637
+    },
+    {
+     "nama": "Kaya Pandan Coffee Buns",
+     "harga": 13637
+    },
+    {
+     "nama": "Ice Cream Coffee Buns",
+     "harga": 22728
+    },
+    {
+     "nama": "Coffee BUNSdling",
+     "harga": 23637
+    },
+    {
+     "nama": "Triple BUNSdling",
+     "harga": 39091
+    }
+   ]
+  },
+  {
+   "id": "minuman",
+   "nama": "Minuman & kopi",
+   "foto": "lemontea",
+   "item": [
+    {
+     "nama": "Hongkong Iced Lemon Tea (Big)",
+     "harga": 18182,
+     "favorit": true
+    },
+    {
+     "nama": "Lemongrass Tea (Big)",
+     "harga": 19091
+    },
+    {
+     "nama": "Sakura Bloom",
+     "harga": 18182
+    },
+    {
+     "nama": "Kopyor Float",
+     "harga": 15000
+    },
+    {
+     "nama": "Orange Juice",
+     "harga": 11819
+    },
+    {
+     "nama": "Coke",
+     "harga": 12728
+    },
+    {
+     "nama": "Sweet Tea",
+     "harga": 9091
+    },
+    {
+     "nama": "Unsweetened Tea",
+     "harga": 7273
+    },
+    {
+     "nama": "Mineral Water",
+     "harga": 6364
+    },
+    {
+     "nama": "Americano",
+     "harga": 10910
+    },
+    {
+     "nama": "Classic Latte",
+     "harga": 12728
+    },
+    {
+     "nama": "Ice Cream Latte",
+     "harga": 15455
+    },
+    {
+     "nama": "Caramel Latte",
+     "harga": 17273
+    }
+   ]
+  },
+  {
+   "id": "es-krim",
+   "nama": "Es krim",
+   "foto": "eskrim",
+   "item": [
+    {
+     "nama": "Cone Ice Cream",
+     "harga": 6364,
+     "favorit": true
+    },
+    {
+     "nama": "Dirty Choco Crunch Sundae",
+     "harga": 9091
+    },
+    {
+     "nama": "Chocolate Crunch Sundae",
+     "harga": 15455
+    },
+    {
+     "nama": "Strawberry Crunch Sundae",
+     "harga": 15455
+    }
+   ]
+  },
+  {
+   "id": "pelengkap",
+   "nama": "Pelengkap",
+   "foto": "",
+   "item": [
+    {
+     "nama": "Nasi Putih",
+     "harga": 8182
+    },
+    {
+     "nama": "Nasi Daun Jeruk",
+     "harga": 10910
+    },
+    {
+     "nama": "Scrambled Egg",
+     "harga": 6364
+    },
+    {
+     "nama": "Sambal Bali",
+     "harga": 7273
+    },
+    {
+     "nama": "Sambal Bawang",
+     "harga": 7273
+    },
+    {
+     "nama": "Sambal Ijo",
+     "harga": 6364
+    }
+   ]
+  }
+ ]
 }

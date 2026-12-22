@@ -1,6 +1,5 @@
 // Membangun situs statis ke folder dist/. Jalankan: node build.mjs
 import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync } from 'node:fs';
-import { ayamUtuh, kotakRamai } from './src/ilustrasi.mjs';
 
 const baca = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
 const toko = JSON.parse(baca('data/toko.json'));
@@ -16,6 +15,9 @@ const balon = (n, kelas = '') => {
   return `<span class="balon ${kelas}"><span class="sr">${rp(n)}</span><span aria-hidden="true">${a}<sup>.${b}</sup></span></span>`;
 };
 const suka = (x) => (x.favorit ? ' <span class="suka">Favorit</span>' : '');
+const foto = (n, alt, kelas = '') => `<img class="${kelas}" src="foto/${n}.webp" alt="${esc(alt)}" width="640" height="528" loading="lazy">`;
+const member = (x) => (x.member ? `Member Ayam King ${rp(x.member)}` : '');
+const jam = toko.jamBuka && `${toko.jamBuka.buka}–${toko.jamBuka.tutup}`.replaceAll(':', '.');
 const luar = 'target="_blank" rel="noopener"';
 
 const a = toko.alamat;
@@ -24,26 +26,27 @@ const telp = toko.telepon.replace(/(\d{4})(\d{4})(\d+)/, '$1-$2-$3');
 const { lat, lng } = toko.koordinat;
 const deskripsi = `Menu dan harga ${toko.nama}, lokasi outlet di ${a.jalan}, dan pesanan besar untuk acara. Pesan lewat aplikasi MyJCK tanpa markup ojek online.`;
 
-const unggulan = menu.utuh.find((m) => m.favorit) || menu.utuh[0];
 const utuh = menu.utuh.map((m) => `<li class="utuh">
+  ${foto(m.foto, `${m.nama}, ayam goreng utuh`)}
   <h4>${esc(m.nama)}${suka(m)}</h4>
   ${balon(m.harga, 'besar')}
-  <p>${m.setengah ? `Setengah ekor ${rp(m.setengah)}` : 'Satu ekor utuh'}</p>
+  <p>${m.setengah ? `Setengah ekor ${rp(m.setengah)}` : member(m) || 'Satu ekor utuh'}</p>
 </li>`).join('');
 
 const t = menu.turbo;
 const turbo = `<div class="gulir" tabindex="0" role="region" aria-label="Tabel harga Turbo Chicken"><table>
 <thead><tr><th scope="col">Rasa</th>${t.paket.map((p) => `<th scope="col">Paket ${p.kode}<small>${esc(p.isi)}</small></th>`).join('')}<th scope="col">Satuan<small>paha bawah / sayap</small></th><th scope="col">Satuan<small>paha atas / dada</small></th></tr></thead>
-<tbody>${t.rasa.map((r) => `<tr><th scope="row">${esc(r.nama)}${suka(r)}</th>${['A', 'B', 'C', 'kecil', 'besar'].map((k) => `<td>${rp(r[k])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+<tbody>${t.rasa.map((r) => `<tr><th scope="row"><span class="rasa">${foto(r.foto, '')}<span>${esc(r.nama)}${suka(r)}</span></span></th>${['A', 'B', 'C', 'kecil', 'besar'].map((k) => `<td>${rp(r[k])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 
 const keluarga = menu.keluarga.map((k) => `<li class="keluarga${k.favorit ? ' utama' : ''}">
+  ${foto(k.foto, k.nama)}
   <div><h4>${esc(k.nama)}${suka(k)}</h4><p class="untuk">Nasi dan teh untuk ${k.orang} orang</p><p>${k.isi.map(esc).join(', ')}</p></div>
-  ${balon(k.harga)}
+  <div class="harga">${balon(k.harga)}<small>${member(k)}</small></div>
 </li>`).join('');
 
 const kategori = menu.kategori.map((k) => `<section class="kat" id="${k.id}" aria-labelledby="j-${k.id}">
   <h3 id="j-${k.id}">${esc(k.nama)}</h3>
-  <ul class="daftar">${k.item.map((i) => `<li><span class="nm">${esc(i.nama)}${suka(i)}${i.ket ? `<small>${esc(i.ket)}</small>` : ''}</span><span class="hr">${rp(i.harga)}</span></li>`).join('')}</ul>
+  ${k.foto ? foto(k.foto, k.nama, 'sampul') : ''}<ul class="daftar">${k.item.map((i) => `<li><span class="nm">${esc(i.nama)}${suka(i)}${i.ket ? `<small>${esc(i.ket)}</small>` : ''}${i.member ? `<small>${member(i)}</small>` : ''}</span><span class="hr">${rp(i.harga)}</span></li>`).join('')}</ul>
 </section>`).join('');
 
 const chip = [['utuh', 'Ayam utuh'], ['turbo', 'Turbo Chicken'], ['keluarga', 'Paket keluarga'], ...menu.kategori.map((k) => [k.id, k.nama])]
@@ -66,6 +69,7 @@ const skema = {
   telephone: `+62${toko.telepon.slice(1)}`, hasMap: toko.maps, priceRange: 'Rp',
   address: { '@type': 'PostalAddress', streetAddress: a.jalan, addressLocality: 'Jimbaran', addressRegion: a.provinsi, postalCode: a.kodePos, addressCountry: 'ID' },
   geo: { '@type': 'GeoCoordinates', latitude: lat, longitude: lng },
+  ...(toko.jamBuka && { openingHours: `Mo-Su ${toko.jamBuka.buka}-${toko.jamBuka.tutup}` }),
   ...(situs && { url: situs, hasMenu: `${situs}/#menu` }),
 };
 const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
@@ -80,8 +84,8 @@ const html = `<!doctype html>
 <meta name="theme-color" content="#c63d70">
 <meta property="og:type" content="website"><meta property="og:locale" content="id_ID">
 <meta property="og:title" content="${esc(toko.nama)}"><meta property="og:description" content="${esc(deskripsi)}">
-${situs ? `<link rel="canonical" href="${situs}/"><meta property="og:url" content="${situs}/"><meta property="og:image" content="${situs}/og.png"><meta name="twitter:card" content="summary_large_image">` : ''}
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+${situs ? `<link rel="canonical" href="${situs}/"><meta property="og:url" content="${situs}/"><meta property="og:image" content="${situs}/og.jpg"><meta name="twitter:card" content="summary_large_image">` : ''}
+<link rel="icon" href="favicon.png" type="image/png">
 <link rel="preload" href="font/poppins-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">${json(skema)}</script>
@@ -90,19 +94,19 @@ ${situs ? `<link rel="canonical" href="${situs}/"><meta property="og:url" conten
 <a class="lewati" href="#menu">Langsung ke menu</a>
 ${toko.pengumuman ? `<p class="pengumuman">${esc(toko.pengumuman)}</p>` : ''}
 <header class="atas"><div class="lebar">
-  <a class="merek" href="#awal">J.CHICKEN <span>Jimbaran</span></a>
+  <a class="merek" href="#awal"><i role="img" aria-label="J.Chicken"></i><span>Jimbaran</span></a>
   <nav aria-label="Utama"><a href="#menu">Menu</a><a href="#lokasi">Lokasi</a><a href="#big-order">Big order</a></nav>
   <a class="tombol biru" href="#pesan" data-app>Pesan di MyJCK</a>
 </div></header>
 <main>
 <section class="hero" id="awal"><div class="lebar">
   <div class="kata">
-    <h1>Ayam goreng utuh di Jimbaran</h1>
-    <p>Pesan lewat aplikasi MyJCK dan bayar harga menu JChicken, tanpa markup ojek online.</p>
+    <h1>Ayam goreng J.Chicken di Jimbaran</h1>
+    <p>Pesan lewat aplikasi MyJCK dan bayar harga menu JChicken, tanpa markup ojek online.${jam ? ` Buka ${jam}.` : ''}</p>
     <div class="aksi"><a class="tombol biru" href="#pesan" data-app>Pesan di aplikasi MyJCK</a><a class="tombol garis" href="#menu">Lihat menu</a></div>
-  </div>
-  <div class="gambar">${ayamUtuh()}<div class="tempel"><span>${esc(unggulan.nama)}, satu ekor</span>${balon(unggulan.harga, 'besar')}</div></div>
-</div></section>
+  </div></div>
+  <div class="gambar"><img src="foto/hero.webp" alt="Paket ayam goreng J.Chicken dengan nasi dan es teh" width="1500" height="1083" fetchpriority="high"></div>
+</section>
 
 <section class="pesan" id="pesan" aria-labelledby="j-pesan"><div class="lebar">
   <div class="app">
@@ -118,7 +122,7 @@ ${toko.pengumuman ? `<p class="pengumuman">${esc(toko.pengumuman)}</p>` : ''}
 
 <section class="menu" id="menu" aria-labelledby="j-menu"><div class="lebar">
   <h2 id="j-menu">Menu dan harga</h2>
-  <p class="catatan">Harga belum termasuk pajak dan dapat berubah. Harga terbaru ada di aplikasi MyJCK.</p>
+  <p class="catatan">Harga belum termasuk pajak dan bisa berubah. Harga member berlaku untuk anggota Ayam King di aplikasi MyJCK, tempat harga terbaru selalu ditampilkan.</p>
 </div>
 <nav class="chip" aria-label="Kategori menu"><ul class="lebar">${chip}</ul></nav>
 <div class="lebar">
@@ -130,11 +134,11 @@ ${toko.pengumuman ? `<p class="pengumuman">${esc(toko.pengumuman)}</p>` : ''}
 
 <section class="big" id="big-order" aria-labelledby="j-big"><div class="lebar">
   <div class="kata"><h2 id="j-big">Big order untuk acara</h2>
-    <p>Untuk ulang tahun, kantor, sekolah, atau arisan. Isi jumlah orang, kami susunkan paketnya, lalu kirim ke admin lewat WhatsApp.</p>${kotakRamai()}</div>
+    <p>Untuk ulang tahun, kantor, sekolah, atau arisan. Isi jumlah orang, kami susunkan paketnya, lalu kirim ke admin lewat WhatsApp.</p>${foto('berempat', 'Ayam goreng, nasi, dan es teh untuk makan bareng')}</div>
   <form id="form-big">
     <div class="dua"><label>Jumlah orang<input type="number" name="orang" min="1" max="2000" value="30" inputmode="numeric" required></label>
     <label>Nama<input name="nama" autocomplete="name" required></label></div>
-    <div class="dua"><label>Tanggal<input type="date" name="tanggal" required></label><label>Jam<input type="time" name="jam" required></label></div>
+    <div class="dua"><label>Tanggal<input type="date" name="tanggal" required></label><label>Jam<input type="time" name="jam" ${toko.jamBuka ? `min="${toko.jamBuka.buka}" max="${toko.jamBuka.tutup}" ` : ''}required></label></div>
     <fieldset><legend>Cara makan</legend><label class="pil"><input type="radio" name="gaya" value="bareng" checked><span>Makan bareng</span></label><label class="pil"><input type="radio" name="gaya" value="box"><span>Box per orang</span></label></fieldset>
     <fieldset><legend>Pengambilan</legend><label class="pil"><input type="radio" name="ambil" value="Ambil di outlet" checked><span>Ambil di outlet</span></label><label class="pil"><input type="radio" name="ambil" value="Mau tanya opsi diantar"><span>Tanya opsi diantar</span></label></fieldset>
     <ul class="paket" aria-label="Pilihan paket">${langkah}</ul>
@@ -148,7 +152,7 @@ ${toko.pengumuman ? `<p class="pengumuman">${esc(toko.pengumuman)}</p>` : ''}
 <section class="lokasi" id="lokasi" aria-labelledby="j-lokasi"><div class="lebar">
   <div><h2 id="j-lokasi">Lokasi outlet Jimbaran</h2>
     <address>${esc(a.jalan)}<br>${esc(a.wilayah)}<br>${esc(a.kota)}, ${esc(a.provinsi)} ${a.kodePos}</address>
-    <p>${toko.jamBuka ? `Buka ${esc(toko.jamBuka)}` : 'Hubungi outlet untuk memastikan jam buka sebelum datang.'}</p>
+    <p>${jam ? `Buka ${jam} WITA` : 'Hubungi outlet untuk memastikan jam buka sebelum datang.'}</p>
     <div class="aksi"><a class="tombol biru" href="${esc(toko.maps)}" ${luar}>Buka di Google Maps</a><a class="tombol tepi" href="tel:+62${toko.telepon.slice(1)}">Telepon ${telp}</a></div>
     <h3>Outlet lain di Bali</h3>
     <ul class="outlet">${toko.outletLain.map((o) => `<li><a href="${esc(o.maps)}" ${luar}>${esc(o.nama)}</a><span>${esc(o.alamat)}</span></li>`).join('')}</ul>
@@ -166,6 +170,6 @@ const dist = new URL('dist/', import.meta.url);
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist);
 writeFileSync(new URL('index.html', dist), html);
-for (const f of ['style.css', 'app.js', 'favicon.svg', 'og.png', 'font']) cpSync(new URL(`src/${f}`, import.meta.url), new URL(f, dist), { recursive: true });
+for (const f of ['style.css', 'app.js', 'favicon.png', 'logo.png', 'og.jpg', 'font', 'foto']) cpSync(new URL(`src/${f}`, import.meta.url), new URL(f, dist), { recursive: true });
 writeFileSync(new URL('robots.txt', dist), `User-agent: *\nAllow: /\n`);
 console.log(`Selesai: dist/index.html (${Math.round(html.length / 1024)} KB)`);

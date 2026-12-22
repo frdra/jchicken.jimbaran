@@ -31,7 +31,7 @@
     if (form.gaya.value === 'box') jumlah.boxB = n;
     else {
       jumlah.max = Math.floor(n / 5);
-      const sisa = { 1: 'boxB', 2: 'duo', 3: 'combo', 4: 'great' }[n % 5];
+      const sisa = { 1: 'boxB', 2: 'duo', 3: 'triple', 4: 'berempat' }[n % 5];
       if (sisa) jumlah[sisa] = 1;
     }
     tampil();
