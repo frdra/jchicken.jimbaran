@@ -107,7 +107,7 @@ ${toko.pengumuman ? `<p class="pengumuman">${esc(toko.pengumuman)}</p>` : ''}
     <p>Pesan lewat aplikasi MyJCK dan bayar harga menu JChicken, tanpa markup ojek online.${jam ? ` Buka ${jam}.` : ''}</p>
     <div class="aksi"><a class="tombol biru" href="#pesan" data-app>Pesan di aplikasi MyJCK</a><a class="tombol garis" href="#menu">Lihat menu</a></div>
   </div></div>
-  <div class="gambar"><img src="foto/hero.webp" alt="Paket ayam goreng J.Chicken dengan nasi dan es teh" width="1500" height="1083" fetchpriority="high"></div>
+  <div class="gambar"><img src="foto/hero.webp" alt="Paket ayam goreng J.Chicken dengan nasi dan es teh" width="1600" height="1351" fetchpriority="high"></div>
 </section>
 
 <section class="pesan" id="pesan" aria-labelledby="j-pesan"><div class="lebar">
