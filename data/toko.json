@@ -40,23 +40,6 @@
       "beranda": "https://shopee.co.id/m/shopeefood"
     }
   ],
-  "outletLain": [
-    {
-      "nama": "Dalung",
-      "alamat": "Jl. Raya Padang Luwih No.138, Dalung, Kuta Utara",
-      "maps": "https://maps.app.goo.gl/U24Tjy79Pm3b9CXq9"
-    },
-    {
-      "nama": "Yeh Aya, Renon",
-      "alamat": "Jl. Tukad Yeh Aya No.138, Renon, Denpasar Selatan",
-      "maps": "https://maps.app.goo.gl/vjR4DevmdNC8a4Vi8"
-    },
-    {
-      "nama": "Gianyar",
-      "alamat": "Jl. Dharma Giri No.88c, Gianyar",
-      "maps": "https://maps.app.goo.gl/JB7r2eZ43ZCaYDqe6"
-    }
-  ],
   "instagram": "https://instagram.com/jchicken.id",
   "tiktok": "https://tiktok.com/@jchicken.id"
 }
