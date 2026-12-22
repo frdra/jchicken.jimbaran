@@ -1,0 +1,32 @@
+{
+  "nama": "JChicken Jimbaran",
+  "pengumuman": "",
+  "alamat": {
+    "jalan": "Jl. Danau Bratan Raya No.3C",
+    "wilayah": "Jimbaran, Kec. Kuta Selatan",
+    "kota": "Kabupaten Badung",
+    "provinsi": "Bali",
+    "kodePos": "80361"
+  },
+  "koordinat": { "lat": -8.7859313, "lng": 115.1873433 },
+  "maps": "https://www.google.com/maps/search/?api=1&query=JChicken%20Jimbaran%2C%20Jl.%20Danau%20Bratan%20Raya%20No.3C",
+  "telepon": "085600132777",
+  "jamBuka": "",
+  "whatsappBigOrder": "6287873855488",
+  "aplikasi": {
+    "ios": "https://apps.apple.com/id/app/myjck/id6479183495",
+    "android": "https://play.google.com/store/apps/details?id=com.shatan.jchicken&hl=id"
+  },
+  "ojekOnline": [
+    { "nama": "GoFood", "url": "", "beranda": "https://gofood.co.id/" },
+    { "nama": "GrabFood", "url": "", "beranda": "https://food.grab.com/id/id/" },
+    { "nama": "ShopeeFood", "url": "", "beranda": "https://shopee.co.id/m/shopeefood" }
+  ],
+  "outletLain": [
+    { "nama": "Dalung", "alamat": "Jl. Raya Padang Luwih No.138, Dalung, Kuta Utara", "maps": "https://maps.app.goo.gl/U24Tjy79Pm3b9CXq9" },
+    { "nama": "Yeh Aya, Renon", "alamat": "Jl. Tukad Yeh Aya No.138, Renon, Denpasar Selatan", "maps": "https://maps.app.goo.gl/vjR4DevmdNC8a4Vi8" },
+    { "nama": "Gianyar", "alamat": "Jl. Dharma Giri No.88c, Gianyar", "maps": "https://maps.app.goo.gl/JB7r2eZ43ZCaYDqe6" }
+  ],
+  "instagram": "https://instagram.com/jchicken.id",
+  "tiktok": "https://tiktok.com/@jchicken.id"
+}
