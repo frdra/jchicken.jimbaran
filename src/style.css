@@ -159,4 +159,4 @@ footer a{color:#fff;display:block;padding:4px 0}
   table{min-width:700px}th,td{padding-inline:10px}
   tr>:first-child{position:sticky;left:0;background:#fff;padding-left:0;min-width:104px}
 }
-@media (max-width:380px){.lebar{width:calc(100% - 28px)}.merek{font-size:1.05rem}.atas .lebar{gap:14px}.atas nav{gap:12px}.hitung output{min-width:34px}.langkah{gap:8px}.baris-utuh{gap:10px}.merek i{width:100px}.balon.besar{font-size:1.6rem}}
+@media (max-width:380px){.atas nav a{font-size:.875rem}.lebar{width:calc(100% - 28px)}.merek{font-size:1.05rem}.atas .lebar{gap:14px}.atas nav{gap:12px}.hitung output{min-width:34px}.langkah{gap:8px}.baris-utuh{gap:10px}.merek i{width:100px}.balon.besar{font-size:1.6rem}}
