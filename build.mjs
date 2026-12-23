@@ -1,11 +1,30 @@
 // Membangun situs statis ke folder dist/. Jalankan: node build.mjs
-import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, cpSync, existsSync, rmSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { basename } from 'node:path';
 
 const baca = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
 const toko = JSON.parse(baca('data/toko.json'));
 const menu = JSON.parse(baca('data/menu.json'));
 const situs = process.env.SITE_URL
   || (process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`) || '';
+
+const dist = new URL('dist/', import.meta.url);
+rmSync(dist, { recursive: true, force: true });
+mkdirSync(new URL('aset/', dist), { recursive: true });
+
+// Nama berkas memuat sidik isinya, jadi browser boleh menyimpannya setahun (lihat vercel.json):
+// begitu isinya berubah, namanya ikut berubah dan pengunjung langsung mendapat yang baru.
+const aset = (p) => {
+  const isi = readFileSync(new URL(`src/${p}`, import.meta.url));
+  const nama = `aset/${basename(p).replace(/(\.\w+)$/, `-${createHash('sha256').update(isi).digest('hex').slice(0, 10)}$1`)}`;
+  writeFileSync(new URL(nama, dist), isi);
+  return nama;
+};
+const srcset = (n, lebar, penuh) => [
+  ...lebar.map((l) => [`foto/kecil/${n}-${l}.webp`, l]).filter(([p]) => existsSync(new URL(`src/${p}`, import.meta.url))),
+  [`foto/${n}.webp`, penuh],
+].map(([p, l]) => `${aset(p)} ${l}w`).join(', ');
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const angka = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, '.');
@@ -15,7 +34,16 @@ const balon = (n, kelas = '') => {
   return `<span class="balon ${kelas}"><span class="sr">${rp(n)}</span><span aria-hidden="true">${a}<sup>.${b}</sup></span></span>`;
 };
 const suka = (x) => (x.favorit ? ' <span class="suka">Favorit</span>' : '');
-const foto = (n, alt, kelas = '') => `<img class="${kelas}" src="foto/${n}.webp" alt="${esc(alt)}" width="640" height="528" loading="lazy">`;
+// Lebar tampil tiap jenis foto, supaya browser memilih berkas terkecil yang masih tajam.
+const lebarFoto = {
+  utuh: '(max-width: 900px) 45vw, 278px',
+  rasa: '78px',
+  keluarga: '(max-width: 640px) 112px, 220px',
+  sampul: '(max-width: 640px) 92vw, (max-width: 1200px) 46vw, 552px',
+  acara: '(max-width: 900px) 92vw, 526px',
+};
+const foto = (n, alt, jenis) => `<img${jenis === 'sampul' ? ' class="sampul"' : ''} src="${aset(`foto/${n}.webp`)}" srcset="${srcset(n, [160, 320], 640)}" sizes="${lebarFoto[jenis]}" alt="${esc(alt)}" width="640" height="528" loading="lazy" decoding="async">`;
+const ikon = (n) => `<img class="ikon" src="${aset(`ikon/${n}.svg`)}" alt="" width="40" height="40" loading="lazy">`;
 const member = (x) => (x.member ? `Member Ayam King ${rp(x.member)}` : '');
 const jam = toko.jamBuka && `${toko.jamBuka.buka}–${toko.jamBuka.tutup}`.replaceAll(':', '.');
 const luar = 'target="_blank" rel="noopener"';
@@ -27,7 +55,7 @@ const { lat, lng } = toko.koordinat;
 const deskripsi = `Menu dan harga ${toko.nama}, lokasi outlet di ${a.jalan}, dan pesanan besar untuk acara. Pesan lewat aplikasi MyJCK tanpa markup ojek online.`;
 
 const utuh = menu.utuh.map((m) => `<li class="utuh">
-  ${foto(m.foto, `${m.nama}, ayam goreng utuh`)}
+  ${foto(m.foto, `${m.nama}, ayam goreng utuh`, 'utuh')}
   <h4>${esc(m.nama)}${suka(m)}</h4>
   ${balon(m.harga, 'besar')}
   <p>${m.setengah ? `Setengah ekor ${rp(m.setengah)}` : member(m) || 'Satu ekor utuh'}</p>
@@ -36,10 +64,10 @@ const utuh = menu.utuh.map((m) => `<li class="utuh">
 const t = menu.turbo;
 const turbo = `<div class="gulir" tabindex="0" role="region" aria-label="Tabel harga Turbo Chicken"><table>
 <thead><tr><th scope="col">Rasa</th>${t.paket.map((p) => `<th scope="col">Paket ${p.kode}<small>${esc(p.isi)}</small></th>`).join('')}<th scope="col">Satuan<small>paha bawah / sayap</small></th><th scope="col">Satuan<small>paha atas / dada</small></th></tr></thead>
-<tbody>${t.rasa.map((r) => `<tr><th scope="row"><span class="rasa">${foto(r.foto, '')}<span>${esc(r.nama)}${suka(r)}</span></span></th>${['A', 'B', 'C', 'kecil', 'besar'].map((k) => `<td>${rp(r[k])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+<tbody>${t.rasa.map((r) => `<tr><th scope="row"><span class="rasa">${foto(r.foto, '', 'rasa')}<span>${esc(r.nama)}${suka(r)}</span></span></th>${['A', 'B', 'C', 'kecil', 'besar'].map((k) => `<td>${rp(r[k])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 
 const keluarga = menu.keluarga.map((k) => `<li class="keluarga${k.favorit ? ' utama' : ''}">
-  ${foto(k.foto, k.nama)}
+  ${foto(k.foto, k.nama, 'keluarga')}
   <div><h4>${esc(k.nama)}${suka(k)}</h4><p class="untuk">Nasi dan teh untuk ${k.orang} orang</p><p>${k.isi.map(esc).join(', ')}</p></div>
   <div class="harga">${balon(k.harga)}<small>${member(k)}</small></div>
 </li>`).join('');
@@ -52,7 +80,7 @@ const kategori = menu.kategori.map((k) => `<section class="kat" id="${k.id}" ari
 const chip = [['utuh', 'Ayam utuh'], ['turbo', 'Turbo Chicken'], ['keluarga', 'Paket keluarga'], ...menu.kategori.map((k) => [k.id, k.nama])]
   .map(([id, n]) => `<li><a href="#${id}">${esc(n)}</a></li>`).join('');
 
-const ojek = toko.ojekOnline.map((o) => `<li><a href="${esc(o.url || o.beranda)}" ${luar}><b>${esc(o.nama)}</b><span>${o.url ? 'Buka halaman outlet' : `Cari “${esc(toko.nama)}”`}</span></a></li>`).join('');
+const ojek = toko.ojekOnline.map((o) => `<li><a href="${esc(o.url || o.beranda)}" ${luar}>${ikon(o.nama.toLowerCase())}<b>${esc(o.nama)}</b><span>${o.url ? 'Buka halaman outlet' : `Cari “${esc(toko.nama)}”`}</span></a></li>`).join('');
 
 const paket = [
   ...menu.keluarga.map((k) => ({ id: k.id, nama: k.nama, orang: k.orang, harga: k.harga, ket: `untuk ${k.orang} orang` })),
@@ -72,6 +100,7 @@ const skema = {
   ...(toko.jamBuka && { openingHours: `Mo-Su ${toko.jamBuka.buka}-${toko.jamBuka.tutup}` }),
   ...(situs && { url: situs, hasMenu: `${situs}/#menu` }),
 };
+const gaya = baca('src/style.css').replace(/url\(([^)]+)\)/g, (_, p) => `url(${aset(p)})`);
 const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 
 const html = `<!doctype html>
@@ -86,8 +115,9 @@ const html = `<!doctype html>
 <meta property="og:title" content="${esc(toko.nama)}"><meta property="og:description" content="${esc(deskripsi)}">
 ${situs ? `<link rel="canonical" href="${situs}/"><meta property="og:url" content="${situs}/"><meta property="og:image" content="${situs}/og.jpg"><meta name="twitter:card" content="summary_large_image">` : ''}
 <link rel="icon" href="favicon.png" type="image/png">
-<link rel="preload" href="font/poppins-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+${[800, 400, 600].map((b) => `<link rel="preload" href="${aset(`font/poppins-latin-${b}-normal.woff2`)}" as="font" type="font/woff2" crossorigin>`).join('\n')}
+<style>${gaya}</style>
 <script type="application/ld+json">${json(skema)}</script>
 </head>
 <body>
@@ -105,7 +135,7 @@ ${toko.pengumuman ? `<p class="pengumuman">${esc(toko.pengumuman)}</p>` : ''}
     <p>Pesan lewat aplikasi MyJCK dan bayar harga menu JChicken, tanpa markup ojek online.${jam ? ` Buka ${jam}.` : ''}</p>
     <div class="aksi"><a class="tombol biru" href="#pesan" data-app>Pesan di aplikasi MyJCK</a><a class="tombol garis" href="#menu">Lihat menu</a></div>
   </div></div>
-  <div class="gambar"><img src="foto/hero.webp" alt="Paket ayam goreng J.Chicken dengan nasi dan es teh" width="1500" height="1083" fetchpriority="high"></div>
+  <div class="gambar"><img src="${aset('foto/hero.webp')}" srcset="${srcset('hero', [640, 960, 1280], 1600)}" sizes="(max-width: 900px) 80vw, 54vw" alt="Paket ayam goreng J.Chicken dengan nasi dan es teh" width="1600" height="1351" fetchpriority="high"></div>
 </section>
 
 <section class="pesan" id="pesan" aria-labelledby="j-pesan"><div class="lebar">
@@ -113,8 +143,8 @@ ${toko.pengumuman ? `<p class="pengumuman">${esc(toko.pengumuman)}</p>` : ''}
     <div><h2 id="j-pesan">Paling hemat lewat MyJCK</h2>
     <p>Harga di GoFood, GrabFood, dan ShopeeFood biasanya sudah dinaikkan. Di aplikasi MyJCK kamu memesan langsung ke JChicken, bayar di aplikasi, dan bisa memakai voucher yang sedang berlaku.</p></div>
     <ul class="unduh">
-      <li><div class="qr">${qr('ios')}</div><a class="tombol putih" href="${esc(toko.aplikasi.ios)}" ${luar}>App Store untuk iPhone</a></li>
-      <li><div class="qr">${qr('android')}</div><a class="tombol putih" href="${esc(toko.aplikasi.android)}" ${luar}>Google Play untuk Android</a></li>
+      <li><div class="qr">${qr('ios')}</div><a class="tombol putih" href="${esc(toko.aplikasi.ios)}" ${luar}>${ikon('app-store')}<span><small>Untuk iPhone</small>App Store</span></a></li>
+      <li><div class="qr">${qr('android')}</div><a class="tombol putih" href="${esc(toko.aplikasi.android)}" ${luar}>${ikon('google-play')}<span><small>Untuk Android</small>Google Play</span></a></li>
     </ul>
   </div>
   <div class="ojek"><h3>Sudah nyaman pakai ojek online?</h3><p>Silakan, pesananmu tetap kami layani. Harga mengikuti masing-masing aplikasi.</p><ul>${ojek}</ul></div>
@@ -134,7 +164,7 @@ ${toko.pengumuman ? `<p class="pengumuman">${esc(toko.pengumuman)}</p>` : ''}
 
 <section class="big" id="big-order" aria-labelledby="j-big"><div class="lebar">
   <div class="kata"><h2 id="j-big">Big order untuk acara</h2>
-    <p>Untuk ulang tahun, kantor, sekolah, atau arisan. Isi jumlah orang, kami susunkan paketnya, lalu kirim ke admin lewat WhatsApp.</p>${foto('berempat', 'Ayam goreng, nasi, dan es teh untuk makan bareng')}</div>
+    <p>Untuk ulang tahun, kantor, sekolah, atau arisan. Isi jumlah orang, kami susunkan paketnya, lalu kirim ke admin lewat WhatsApp.</p>${foto('berempat', 'Ayam goreng, nasi, dan es teh untuk makan bareng', 'acara')}</div>
   <form id="form-big">
     <div class="dua"><label>Jumlah orang<input type="number" name="orang" min="1" max="2000" value="30" inputmode="numeric" required></label>
     <label>Nama<input name="nama" autocomplete="name" required></label></div>
@@ -154,8 +184,6 @@ ${toko.pengumuman ? `<p class="pengumuman">${esc(toko.pengumuman)}</p>` : ''}
     <address>${esc(a.jalan)}<br>${esc(a.wilayah)}<br>${esc(a.kota)}, ${esc(a.provinsi)} ${a.kodePos}</address>
     <p>${jam ? `Buka ${jam} WITA` : 'Hubungi outlet untuk memastikan jam buka sebelum datang.'}</p>
     <div class="aksi"><a class="tombol biru" href="${esc(toko.maps)}" ${luar}>Buka di Google Maps</a><a class="tombol tepi" href="tel:+62${toko.telepon.slice(1)}">Telepon ${telp}</a></div>
-    <h3>Outlet lain di Bali</h3>
-    <ul class="outlet">${toko.outletLain.map((o) => `<li><a href="${esc(o.maps)}" ${luar}>${esc(o.nama)}</a><span>${esc(o.alamat)}</span></li>`).join('')}</ul>
   </div>
   <iframe title="Peta lokasi ${esc(toko.nama)}" src="https://www.google.com/maps?q=${lat},${lng}&amp;z=17&amp;hl=id&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
 </div></section>
@@ -163,13 +191,10 @@ ${toko.pengumuman ? `<p class="pengumuman">${esc(toko.pengumuman)}</p>` : ''}
 <footer><div class="lebar"><p><b>${esc(toko.nama)}</b><br>${esc(alamat)}</p><p><a href="${esc(toko.instagram)}" ${luar}>Instagram @jchicken.id</a><a href="${esc(toko.tiktok)}" ${luar}>TikTok @jchicken.id</a></p></div></footer>
 <div class="bawah"><a class="tombol biru" href="#pesan" data-app>Pesan di MyJCK</a><a class="tombol tepi" href="#big-order">Big order</a></div>
 <script id="data" type="application/json">${json({ paket, wa: toko.whatsappBigOrder, app: toko.aplikasi, nama: toko.nama })}</script>
-<script src="app.js" defer></script>
+<script src="${aset('app.js')}" defer></script>
 </body></html>`;
 
-const dist = new URL('dist/', import.meta.url);
-rmSync(dist, { recursive: true, force: true });
-mkdirSync(dist);
 writeFileSync(new URL('index.html', dist), html);
-for (const f of ['style.css', 'app.js', 'favicon.png', 'logo.png', 'og.jpg', 'font', 'foto']) cpSync(new URL(`src/${f}`, import.meta.url), new URL(f, dist), { recursive: true });
+for (const f of ['favicon.png', 'apple-touch-icon.png', 'og.jpg']) cpSync(new URL(`src/${f}`, import.meta.url), new URL(f, dist));
 writeFileSync(new URL('robots.txt', dist), `User-agent: *\nAllow: /\n`);
 console.log(`Selesai: dist/index.html (${Math.round(html.length / 1024)} KB)`);

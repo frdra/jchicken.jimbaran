@@ -24,5 +24,11 @@ Untuk hosting lain, setel `SITE_URL` (contoh `https://domain-anda.com`) agar gam
 
 Foto di `src/foto` dan logo berasal dari materi resmi JChicken (MyJCK). `member` pada menu adalah harga anggota Ayam King.
 
+Setelah menambah atau mengganti foto, jalankan `python3 skrip/kecilkan-foto.py` (butuh Pillow) untuk membuat ukuran kecilnya.
+
+Berkas di `dist/aset` disimpan browser selama setahun. Namanya berubah otomatis bila isinya berubah, jadi pengunjung selalu mendapat versi terbaru.
+
+Ikon di `src/ikon` memakai logo resmi tiap layanan (sumber: simple-icons dan gilbarbara/logos). GoFood dan ShopeeFood memakai logo induknya, Gojek dan Shopee.
+
 Kode QR (`src/qr-*.svg`) memuat tautan App Store dan Google Play; buat ulang bila tautan aplikasinya berubah.
 Font Poppins berlisensi OFL (`src/font/LICENSE`).

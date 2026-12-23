@@ -10,13 +10,22 @@
   // Tandai kategori menu yang sedang dibaca.
   const chip = new Map([...document.querySelectorAll('.chip a')].map((a) => [a.hash.slice(1), a]));
   const wadah = document.querySelector('.chip ul');
-  const pantau = new IntersectionObserver((isi) => isi.forEach((e) => {
-    if (!e.isIntersecting) return;
+  // Di layar lebar dua kategori bisa sejajar, jadi yang terakhir diketuk didahulukan.
+  const terlihat = new Set();
+  let diketuk = '';
+  function tandai() {
+    const id = terlihat.has(diketuk) ? diketuk : [...chip.keys()].find((k) => terlihat.has(k));
+    const aktif = chip.get(id);
+    if (!aktif || aktif.hasAttribute('aria-current')) return;
     chip.forEach((a) => a.removeAttribute('aria-current'));
-    const aktif = chip.get(e.target.id);
     aktif.setAttribute('aria-current', 'true');
     wadah.scrollTo({ left: aktif.offsetLeft - 24 });
-  }), { rootMargin: '-25% 0px -70% 0px' });
+  }
+  chip.forEach((a, id) => a.addEventListener('click', () => { diketuk = id; tandai(); }));
+  const pantau = new IntersectionObserver((isi) => {
+    isi.forEach((e) => terlihat[e.isIntersecting ? 'add' : 'delete'](e.target.id));
+    tandai();
+  }, { rootMargin: '-25% 0px -70% 0px' });
   document.querySelectorAll('.kat').forEach((k) => pantau.observe(k));
 
   // Big order
